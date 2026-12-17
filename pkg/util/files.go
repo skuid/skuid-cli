@@ -40,7 +40,7 @@ func CreateTemporaryFile(planName string, data []byte) (name string, err error) 
 		return
 	}
 
-	logging.Get().Tracef("created temp file: %v", color.Green.Sprintf(tmpfile.Name()))
+	logging.Get().Tracef("created temp file: %v", color.Green.Sprint(tmpfile.Name()))
 
 	if n, err = tmpfile.Write(data); err != nil {
 		logging.Get().WithError(err).Warn("Couldn't write to temp file")
